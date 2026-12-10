@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "AlphaBravura";
+  src: url("/font/Bravura.woff2") format("woff2"),
+       url("/font/Bravura.woff") format("woff");
+  font-display: swap;
+}
+
+.font-smufl {
+  font-family: "AlphaBravura", serif;
+  line-height: 1;
+}
+
+@layer base {
+  :root {
+    --ag-accent: #c084fc;
+    --ag-accent-rgb: 192, 132, 252;
+    --ag-accent-contrast: #14111c;
+    --ag-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    --ag-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --ag-bg: #18181d;
+    --ag-activity: #141418;
+    --ag-header: #16171d;
+    --ag-surface: #23242d;
+    --ag-panel: #1d1e25;
+    --ag-panel-alt: #181920;
+    --ag-hover: #2a2c37;
+    --ag-border: #2d2f3b;
+    --ag-border-subtle: #242630;
+    --ag-text: #eef0f6;
+    --ag-text-secondary: #b9c0d0;
+    --ag-text-muted: #7c8498;
+    --ag-text-dim: #687084;
+    --ag-input: #14151b;
+    --ag-lcd: #101116;
+    --ag-canvas-bg: #13141a;
+  }
+
+  html.light {
+    color-scheme: light;
+    --ag-bg: #f0f2f6;
+    --ag-activity: #e8ebf1;
+    --ag-header: #e9ecf3;
+    --ag-surface: #ffffff;
+    --ag-panel: #f7f8fb;
+    --ag-panel-alt: #eef0f5;
+    --ag-hover: #e3e6ef;
+    --ag-border: #d4d8e3;
+    --ag-border-subtle: #e3e6ee;
+    --ag-text: #181b24;
+    --ag-text-secondary: #3f4656;
+    --ag-text-muted: #6b7280;
+    --ag-text-dim: #8a92a4;
+    --ag-input: #ffffff;
+    --ag-lcd: #181a22;
+    --ag-canvas-bg: #dce1ec;
+  }
+
+  body {
+    font-family: var(--ag-font-sans);
+    background-color: var(--ag-bg);
+    color: var(--ag-text);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  code, kbd, pre, .font-mono {
+    font-family: var(--ag-font-mono);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ag-border) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--ag-border);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ag-text-muted);
+  }
+}
+
+/* Accent utility helpers driven strictly by customizable --ag-accent (for active/selected states only) */
+.ag-accent-bg {
+  background-color: var(--ag-accent);
+  color: var(--ag-accent-contrast);
+}
+
+.ag-accent-soft {
+  background-color: rgba(var(--ag-accent-rgb), 0.18);
+  border-color: rgba(var(--ag-accent-rgb), 0.65);
+  color: var(--ag-accent);
+}
+
+.ag-accent-text {
+  color: var(--ag-accent);
+}
+
+.ag-accent-border {
+  border-color: var(--ag-accent);
+}
+
+/* alphaTab interactive cursors & selection styling
+ * NOTE: alphaTab 1.9 uses ScalableHtmlElementContainer (100x internal base scale
+ * with CSS transform: scale(...)), so NEVER override width/height with !important.
+ */
+.at-cursor-bar {
+  background: rgba(var(--ag-accent-rgb), 0.14);
+}
+
+.at-cursor-beat {
+  background: var(--ag-accent);
+  opacity: 0.96;
+}
+
+.at-selection div {
+  background: rgba(var(--ag-accent-rgb), 0.24);
+}
+
+.at-highlight * {
+  fill: var(--ag-accent) !important;
+  stroke: var(--ag-accent) !important;
+}
+
+/* Hide alphaTab playback cursors & selection while editing & paused */
+.ag-edit-mode .at-cursors {
+  display: none !important;
+}
+
+/* Hide redundant fret numbers above chord diagrams (keep only x, o, and left-side firstFret > 1) */
+.at-surface-svg text[style*="ag-chord-fret-num"][text-anchor="middle"] {
+  display: none;
+}
+
+/* Range inputs styling (clean neutral faders) */
+input[type="range"].daw-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].daw-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--ag-border);
+}
+
+input[type="range"].daw-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -3.5px;
+  border-radius: 9999px;
+  background: var(--ag-text-secondary);
+  border: 2px solid var(--ag-panel);
+  box-shadow: 0 0 0 1px var(--ag-border);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].daw-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+  background: var(--ag-text);
+}
+
+input[type="range"].daw-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--ag-border);
+}
+
+input[type="range"].daw-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: var(--ag-text-secondary);
+  border: 2px solid var(--ag-panel);
+}
